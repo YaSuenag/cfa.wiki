@@ -14,26 +14,17 @@ CFAはクラスファイルに含まれるConstantPoolから以下の情報を�
 ## バイナリダウンロード
 
 * [0.1.0](http://yasuenag.github.io/download/cfa/cfa-0.1.0.tar.gz)
+* [0.1.1](http://yasuenag.github.io/download/cfa/cfa-0.1.1.zip)
 
 ## 使用環境
 
 * JDK8 ※JREでは動作しません。JDKで提供されるtools.jarを利用します。
-* 起動シェル(cfa.sh)を利用する場合はLinux等、シェルを利用できる環境
- * JAVA_HOME環境変数を定義しておいてください
 
 ## 起動方法
 解析対象ファイルはクラスファイル、JAR、EARなど、Javaクラスのパッケージングとして使えるものを複数指定することができます。
 
-* cfa.shを利用する場合
-
 ```shell
-$ ./cfa.sh <オプション> <解析対象1> <解析対象2> ...
-```
-
-* その他
-
-```shell
-$ java -classpath $JAVA_HOME/lib/tools.jar:cfa.jar jp.dip.ysfactory.cfa.Main <オプション> <解析対象1> <解析対象2> ...
+$ java -jar cfa.jar <オプション> <解析対象1> <解析対象2> ...
 ```
 
 ## オプション
@@ -49,11 +40,13 @@ $ java -classpath $JAVA_HOME/lib/tools.jar:cfa.jar jp.dip.ysfactory.cfa.Main <�
 * -m method1,method2,...
  * メソッドフィルタ。解析対象ファイルに含まれるクラスのうち、このオプションで指定された文字列を含むメソッドに参照のあるもの(指定された文字列を含むメソッドを利用しているもの)のみを出力します。
  * 与えるリストは複数文字列を指定可能で、デリミタは,(カンマ)です。
+* -s
+ * ショートモード。ヒットしたクラス名と、それが含まれるアーカイブ名しか出力しません。
 
 ## 出力例
 
 ```shell
-$ ./cfa.sh -t JarClassInfoDumper cfa.jar
+$ java -jar cfa.jar -t JarClassInfoDumper cfa.jar
 Name: jp.dip.ysfactory.cfa.JarClassInfoDumper
 File: cfa.jar
 Super class: java.lang.Object
@@ -97,5 +90,5 @@ Method References:
 あるAPIがバグっていて、それをアプリケーションが呼び出していない場合、使用しているライブラリも含めすべての呼び出し元を洗い出したいことがあります。そのようなときにCFAをメソッドフィルタ(-mオプション)とともに使っていただくことで、バイナリから確実に呼び出し元を探し出すことができます。
 
 ```shell
-$ find . -name "*.jar" | xargs cfa.sh -m <バグっているAPI>
+$ find . -name "*.jar" | xargs java -jar cfa.jar -m <バグっているAPI>
 ```
