@@ -13,8 +13,9 @@ CFAはクラスファイルに含まれるConstantPoolから以下の情報を�
 
 ## バイナリダウンロード
 
-* [0.1.0](http://yasuenag.github.io/download/cfa/cfa-0.1.0.tar.gz)
-* [0.1.1](http://yasuenag.github.io/download/cfa/cfa-0.1.1.zip)
+* ~~[0.1.0](http://yasuenag.github.io/download/cfa/cfa-0.1.0.tar.gz)~~
+* ~~[0.1.1](http://yasuenag.github.io/download/cfa/cfa-0.1.1.zip)~~
+* [0.1.2](http://yasuenag.github.io/download/cfa/cfa-0.1.2.zip)
 
 ## 使用環境
 
@@ -90,5 +91,5 @@ Method References:
 あるAPIがバグっていて、それをアプリケーションが呼び出していない場合、使用しているライブラリも含めすべての呼び出し元を洗い出したいことがあります。そのようなときにCFAをメソッドフィルタ(-mオプション)とともに使っていただくことで、バイナリから確実に呼び出し元を探し出すことができます。
 
 ```shell
-$ find . -name "*.jar" | xargs java -jar cfa.jar -m <バグっているAPI>
+$ java -jar cfa.jar -m <バグっているAPI> <検索対象ディレクトリ>
 ```
